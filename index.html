@@ -43,7 +43,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 
-<link rel="stylesheet" href="styles.css?v=20261220g">
+<link rel="stylesheet" href="styles.css?v=20261221a">
 <script>document.documentElement.classList.add("js");</script>
 
 <!-- Structured data -->
@@ -260,12 +260,20 @@
 
 <!-- ===================== HERO ===================== -->
 <section class="hero" id="top">
+  <div class="xmas-aurora seasonal-deco" aria-hidden="true"></div>
   <span class="hero-glyph hg-1" aria-hidden="true">∫</span>
   <span class="hero-glyph hg-2" aria-hidden="true">∑</span>
   <span class="hero-glyph hg-3" aria-hidden="true">π</span>
   <span class="hero-glyph hg-4" aria-hidden="true">√</span>
   <div class="wrap hero-grid">
     <div class="hero-copy">
+      <p class="xmas-pill seasonal-deco" id="xmasPill">
+        <span class="xmas-pill-ic" aria-hidden="true">🎄</span>
+        <span class="xmas-pill-body">
+          <span class="xmas-pill-title">성탄·연말 한시 이벤트 <span class="xmas-pill-date">(~12/31)</span> · 무료체험 신청만 해도 <span class="xmas-gift" aria-hidden="true">🎁</span> 특별 혜택</span>
+          <span class="xmas-pill-sub">12/31까지 가입 시 <b>60일 무료 이용</b> + <b>최대 1년 이용료 50% OFF</b> · 자세한 혜택은 무료체험 신청·상담 시 안내</span>
+        </span>
+      </p>
       <p class="hero-badge"><span class="pulse-dot" aria-hidden="true"></span>매쓰프로(MathPro) 공식 강남송파지사</p>
       <h1>강남·서초·송파·강동<br><span class="hl">수학문제은행 매쓰프로</span><br>공식 강남송파지사</h1>
       <p class="hero-official">
@@ -274,6 +282,21 @@
         <span class="ho-line">매쓰프로 강남송파지사 · 파워교육컨설팅 <strong>김미경 대표</strong></span>
       </p>
       <p class="hero-lead">75만+ 수학 문항 DB와 <strong>문제은행 시스템 특허</strong>를 갖춘 매쓰프로. 학원별 반·학년에 맞춘 <strong>AI 1:1 맞춤학습 · 오답 클리닉 · 내신 대비</strong>를 강남송파지사가 무료 체험 세팅부터 1:1로 도와드립니다. <strong>무료체험 바로신청</strong>은 아래 버튼 또는 <strong>010-6325-2769</strong>로 하시면 됩니다.</p>
+
+      <div class="cheer" id="cheer">
+        <div class="cheer-cta">
+          <button class="cheer-btn" id="cheerBtn" type="button" aria-label="좋아요 응원하기 — 누를 때마다 하트와 산타 선물박스가 퐁퐁 날아올라요">
+            <span class="cheer-ic" aria-hidden="true">❤️</span>
+            <span class="cheer-txt">
+              <strong>좋아요 / 응원하기</strong>
+              <small>하트·🎁 산타 선물박스가 퐁퐁</small>
+            </span>
+            <span class="cheer-count" title="응원 수"><span id="cheerCount" aria-live="polite">128</span></span>
+          </button>
+          <span class="cheer-fx" id="cheerFx" aria-hidden="true"></span>
+        </div>
+        <a class="cheer-link" href="#apply">🎁 성탄·연말 혜택 보기 <span class="cheer-link-arrow" aria-hidden="true">↓</span></a>
+      </div>
 
       <div class="hero-actions">
         <a class="btn btn-sms btn-hero" href="sms:01063252769?body=%EB%A7%A4%EC%93%B0%ED%94%84%EB%A1%9C%20%EA%B0%95%EB%82%A8%EC%86%A1%ED%8C%8C%EC%A7%80%EC%82%AC%20%EB%B0%94%EB%A1%9C%EC%8B%A0%EC%B2%AD%EA%B1%B4%0A%EC%A1%B4%ED%95%A8%3A%0A%ED%9C%B4%EB%8C%80%ED%8F%B0%EB%B2%88%ED%98%B8%3A010%0A%ED%95%99%EC%9B%90%EB%AA%85%3A%0A%ED%95%99%EC%9B%90%EC%A3%BC%EC%86%8C%3A" data-sms-apply>
@@ -980,6 +1003,7 @@
 <!-- ===================== CTA BAND ===================== -->
 <section class="cta-band" id="apply">
   <div class="wrap cta-inner">
+    <p class="cta-xmas seasonal-deco"><span class="cta-xmas-txt"><span aria-hidden="true">🎄</span> 성탄·연말 한시 이벤트 <b>(~12/31)</b> · 무료체험 신청만 해도 <span aria-hidden="true">🎁</span> 특별 혜택</span> <em>자세한 혜택은 무료체험 신청·상담 시 안내</em></p>
     <p class="eyebrow light">매쓰프로 강남송파지사 · 공식 지사</p>
     <h2>지금 바로 <span>무료 체험</span>과<br class="br-mobile"> 12월 LIVE 설명회로 시작하세요</h2>
     <p class="cta-lead">학원명과 주소만 적어 문자를 보내주시면 확인 후 연락드립니다. 매쓰프로 공식 LIVE 설명회 신청 시 <strong>추천인란에 ‘파워교육컨설팅’(추천 파워교육컨설팅 · 매쓰프로 추천 파워교육컨설팅)</strong>을 적어 주세요. ‘강남’, ‘김미경’도 같은 추천인 혜택이 적용됩니다. <strong>‘무료체험 바로신청’ 버튼으로 문자만 보내 주시면(010-6325-2769) 유튜브 LIVE 설명회 링크까지 바로 보내드립니다.</strong></p>
@@ -1104,6 +1128,6 @@
   </div>
 </div>
 
-<script src="script.js?v=20261220g" defer></script>
+<script src="script.js?v=20261221a" defer></script>
 </body>
 </html>

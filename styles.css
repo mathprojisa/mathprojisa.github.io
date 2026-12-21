@@ -2379,3 +2379,265 @@ html.modal-open body { overflow: hidden; }
   .mb-primary,
   .float-cta { animation: none; }
 }
+
+/* ==========================================================================
+   🎄 2026 연말·성탄 시즌 스킨 (12/01 ~ 12/31 KST 자동 적용 — JS가 season-off 처리)
+   기존 코발트 블루·골드 브랜드 톤과 본문 가독성은 그대로 유지한다.
+   ========================================================================== */
+.season-off .seasonal-deco { display: none !important; }
+
+/* 시즌 배너가 있는 동안에는 히어로 상단 호흡을 살짝 조여
+   PC 한 화면에서 성탄 포인트 배지·하트 응원 버튼이 함께 보이게 한다. */
+html:not(.season-off) .hero { padding-top: calc(var(--header-h) + 48px); }
+html:not(.season-off) .hero h1 { margin-top: 16px; }
+html:not(.season-off) .hero-official { margin-top: 14px; }
+html:not(.season-off) .hero-lead { margin-top: 12px; }
+html:not(.season-off) .hero-actions { margin-top: 20px; }
+html:not(.season-off) .hero-chips { margin-top: 16px; }
+html:not(.season-off) .cheer { margin-top: 12px; }
+
+.xmas-aurora {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(38% 46% at 96% -4%, rgba(251, 191, 36, .2), transparent 68%),
+    radial-gradient(30% 40% at -2% 2%, rgba(248, 113, 113, .12), transparent 70%),
+    radial-gradient(24% 30% at 82% 34%, rgba(52, 211, 153, .08), transparent 72%);
+}
+.xmas-snow {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.xmas-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 9px;
+  max-width: 100%;
+  margin: 0 0 12px;
+  padding: 8px 15px 9px 11px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(6, 78, 59, .78) 0%, rgba(15, 41, 92, .74) 52%, rgba(127, 29, 29, .62) 100%);
+  border: 1px solid rgba(251, 191, 36, .58);
+  box-shadow: 0 14px 30px -18px rgba(251, 191, 36, .6), inset 0 1px 0 rgba(255, 255, 255, .16);
+  color: #FFF7E6;
+  font-size: .82rem;
+  line-height: 1.42;
+  font-weight: 800;
+  text-align: left;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  animation: xmasGlow 4.8s ease-in-out infinite;
+}
+@keyframes xmasGlow {
+  0%, 100% { box-shadow: 0 14px 30px -18px rgba(251, 191, 36, .5), inset 0 1px 0 rgba(255, 255, 255, .16); }
+  50% { box-shadow: 0 16px 34px -14px rgba(251, 191, 36, .85), inset 0 1px 0 rgba(255, 255, 255, .22); }
+}
+.xmas-pill-ic { flex: none; font-size: 1.18rem; line-height: 1.25; }
+.xmas-pill-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.xmas-pill-title { font-size: .84rem; font-weight: 900; letter-spacing: -.005em; color: #FFF4D6; }
+.xmas-pill-date { color: #FCD34D; }
+.xmas-gift {
+  display: inline-block;
+  margin: 0 1px;
+  transform-origin: 50% 80%;
+  animation: xmasGiftWiggle 2.8s ease-in-out infinite;
+}
+@keyframes xmasGiftWiggle {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  25% { transform: rotate(-9deg) translateY(-1px); }
+  50% { transform: rotate(7deg) translateY(0); }
+  75% { transform: rotate(-3deg) translateY(-1px); }
+}
+.xmas-pill-sub { font-size: .74rem; font-weight: 700; color: #CFE1FF; letter-spacing: 0; }
+.xmas-pill-sub b { color: #FCD34D; font-weight: 900; }
+
+/* CTA band 위 연말 이벤트 리마인드 */
+.cta-xmas {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 7px;
+  margin: 0 auto 14px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(6, 78, 59, .42);
+  border: 1px solid rgba(251, 191, 36, .55);
+  color: #FFF4D6;
+  font-size: .82rem;
+  font-weight: 800;
+  line-height: 1.4;
+  box-shadow: 0 14px 28px -18px rgba(251, 191, 36, .65);
+}
+.cta-xmas b { color: #FCD34D; font-weight: 900; }
+.cta-xmas em { font-style: normal; font-size: .74rem; font-weight: 700; color: #CFE1FF; }
+
+/* ==========================================================================
+   ❤️ 좋아요 / 응원하기 — 하트·🎁 산타 선물박스 퐁퐁 버튼 (히어로)
+   ========================================================================== */
+.cheer {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px 12px;
+  margin-top: 18px;
+  max-width: 620px;
+}
+.cheer-cta { position: relative; display: inline-flex; max-width: 100%; }
+.cheer-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 9px 7px 8px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, .32);
+  background: linear-gradient(135deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .06));
+  color: #fff;
+  cursor: pointer;
+  text-align: left;
+  box-shadow: 0 14px 28px -18px rgba(2, 10, 30, .7), inset 0 1px 0 rgba(255, 255, 255, .2);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transition: transform .16s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.cheer-btn:hover {
+  transform: translateY(-2px);
+  border-color: rgba(251, 191, 36, .75);
+  background: linear-gradient(135deg, rgba(255, 255, 255, .22), rgba(255, 255, 255, .09));
+  box-shadow: 0 16px 30px -16px rgba(251, 191, 36, .5), inset 0 1px 0 rgba(255, 255, 255, .24);
+}
+.cheer-btn:active { transform: translateY(0) scale(.97); }
+.cheer-btn:focus-visible { outline: 3px solid #FCD34D; outline-offset: 3px; }
+.cheer-ic {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 1.16rem;
+  line-height: 1;
+  background: linear-gradient(135deg, #FB7185 0%, #E11D48 55%, #9F1239 100%);
+  box-shadow: 0 10px 20px -10px rgba(225, 29, 72, .95), inset 0 1px 0 rgba(255, 255, 255, .35);
+  transform-origin: 50% 60%;
+}
+.cheer-txt { display: flex; flex-direction: column; gap: 1px; line-height: 1.28; min-width: 0; }
+.cheer-txt strong { font-size: .96rem; font-weight: 900; letter-spacing: -.01em; color: #fff; white-space: nowrap; }
+.cheer-txt small { font-size: .7rem; font-weight: 700; color: #CFE1FF; white-space: nowrap; }
+.cheer-count {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 56px;
+  padding: 7px 11px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #FFE08A 0%, #FBBF24 55%, #F59E0B 100%);
+  color: #2A1B00;
+  font-size: .92rem;
+  font-weight: 900;
+  letter-spacing: -.01em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 8px 16px -10px rgba(245, 158, 11, .9);
+}
+.cheer-count.is-bump { animation: cheerBump .42s cubic-bezier(.3, 1.5, .5, 1); }
+@keyframes cheerBump {
+  0% { transform: scale(1); }
+  38% { transform: scale(1.22); }
+  100% { transform: scale(1); }
+}
+.cheer-btn.is-cheering .cheer-ic { animation: cheerBeat .58s cubic-bezier(.3, 1.4, .5, 1); }
+@keyframes cheerBeat {
+  0% { transform: scale(1) rotate(0deg); }
+  30% { transform: scale(1.3) rotate(-10deg); }
+  62% { transform: scale(.92) rotate(5deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+.cheer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 13px;
+  border-radius: 999px;
+  border: 1px dashed rgba(251, 191, 36, .5);
+  background: rgba(5, 18, 43, .28);
+  color: #FCD34D;
+  font-size: .8rem;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background .2s ease, border-color .2s ease, color .2s ease, transform .16s ease;
+}
+.cheer-link:hover { color: #FFE08A; background: rgba(251, 191, 36, .14); border-color: rgba(251, 191, 36, .85); transform: translateY(-1px); }
+.cheer-link-arrow { display: inline-block; animation: cheerArrow 1.6s ease-in-out infinite; }
+@keyframes cheerArrow {
+  0%, 100% { transform: translateY(-1px); }
+  50% { transform: translateY(2px); }
+}
+.cheer-fx { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
+.cheer-p {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: 24px;
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 5px 7px rgba(2, 10, 30, .3));
+  animation: cheerFloat var(--dur, 1400ms) cubic-bezier(.16, .72, .28, 1) var(--delay, 0ms) both;
+}
+@keyframes cheerFloat {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) translate(0, 0) scale(.35) rotate(0deg);
+  }
+  14% {
+    opacity: 1;
+    transform: translate(-50%, -50%) translate(calc(var(--dx, 0px) * .22), calc(var(--rise, 200px) * -.26)) scale(var(--s, 1)) rotate(calc(var(--rot, 0deg) * .25));
+  }
+  60% { opacity: 1; }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) translate(var(--dx, 0px), calc(var(--rise, 200px) * -1)) scale(calc(var(--s, 1) * .92)) rotate(var(--rot, 0deg));
+  }
+}
+
+@media (max-width: 960px) {
+  .xmas-pill { padding: 8px 12px 9px 10px; border-radius: 14px; }
+  .xmas-pill-title { font-size: .8rem; }
+  .xmas-pill-sub { font-size: .7rem; }
+}
+@media (max-width: 560px) {
+  .xmas-pill { display: flex; width: 100%; }
+  .cheer { gap: 8px; }
+  .cheer-cta { width: 100%; }
+  .cheer-btn { width: 100%; }
+  .cheer-count { margin-left: auto; }
+  .cheer-txt strong { font-size: .93rem; }
+  .cheer-txt small { font-size: .67rem; }
+  .cheer-link { width: 100%; justify-content: center; }
+  .cheer-p { font-size: 22px; }
+  .cta-xmas { border-radius: 16px; font-size: .78rem; padding: 9px 13px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-pill,
+  .xmas-gift,
+  .cheer-link-arrow { animation: none; }
+  .cheer-p { display: none; }
+}

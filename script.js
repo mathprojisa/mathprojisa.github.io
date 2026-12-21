@@ -448,6 +448,8 @@
       if (cmHasAutoStarted) return;
       var target = e.target;
       if (target && typeof target.closest === "function") {
+        // 하트 응원 버튼은 파티클만 터뜨리고 CM송은 재생하지 않는다 (다음 클릭에서 첫 재생)
+        if (target.closest("#cheer")) return;
         var inPlayer = target.closest("#cmPlayer");
         if (inPlayer) {
           // 재생 버튼은 버튼 자체가 재생/일시정지를 토글 → 여기서 소비해 이후 강제 재생 방지
@@ -485,4 +487,332 @@
     cmSyncPlayState();
     cmSyncDuration();
   }
+
+  /* ---------- 9. 🎄 연말·성탄 시즌 스킨 (12/01 ~ 12/31 KST 자동) ---------- */
+  // 기간 밖이면 season-off 클래스로 장식(배너·오로라)을 숨기고 눈은 띄우지 않는다.
+  var SEASON_START = Date.UTC(2026, 10, 30, 15, 0, 0);  // 2026-12-01 00:00 KST
+  var SEASON_END = Date.UTC(2026, 11, 31, 15, 0, 0);    // 2027-01-01 00:00 KST
+  var seasonOn = Date.now() >= SEASON_START && Date.now() < SEASON_END;
+  if (!seasonOn) document.documentElement.classList.add("season-off");
+
+  (function initXmasSnow() {
+    if (!seasonOn) return;
+    var reduceMq = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+    if (reduceMq && reduceMq.matches) return;
+    var testCanvas = document.createElement("canvas");
+    if (!testCanvas.getContext) return;
+
+    var canvas = document.createElement("canvas");
+    canvas.id = "xmasSnow";
+    canvas.className = "xmas-snow seasonal-deco";
+    canvas.setAttribute("aria-hidden", "true");
+    document.body.appendChild(canvas);
+    var ctx = canvas.getContext("2d");
+    if (!ctx) { document.body.removeChild(canvas); return; }
+
+    var W = 0, H = 0, DPR = 1;
+    var flakes = [], sparks = [], gifts = [];
+    var rafId = 0, lastT = 0, running = false, resizeTimer = 0;
+
+    function rand(a, b) { return a + Math.random() * (b - a); }
+
+    function roundRect(c, x, y, w, h, r) {
+      r = Math.min(r, w / 2, h / 2);
+      c.beginPath();
+      c.moveTo(x + r, y);
+      c.arcTo(x + w, y, x + w, y + h, r);
+      c.arcTo(x + w, y + h, x, y + h, r);
+      c.arcTo(x, y + h, x, y, r);
+      c.arcTo(x, y, x + w, y, r);
+      c.closePath();
+    }
+
+    function makeFlake() {
+      var near = Math.random() >= 0.55;
+      var r = near ? rand(1.5, 2.7) : rand(0.9, 1.7);
+      return {
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: r,
+        vy: (near ? rand(22, 40) : rand(12, 24)) * (0.85 + r * 0.12),
+        sway: rand(8, 26) * (near ? 1.15 : 0.8),
+        sw: rand(0.5, 1.25),
+        ph: rand(0, Math.PI * 2),
+        a: near ? rand(0.6, 0.9) : rand(0.4, 0.68),
+        tint: Math.random() < 0.32,
+        tw: rand(0.8, 2.2)
+      };
+    }
+
+    function makeSpark() {
+      return {
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: rand(1.3, 2.4),
+        vy: rand(8, 18),
+        sway: rand(6, 18),
+        sw: rand(0.4, 0.9),
+        ph: rand(0, Math.PI * 2),
+        tw: rand(1.3, 2.8),
+        a: rand(0.45, 0.8)
+      };
+    }
+
+    function makeGift() {
+      return {
+        x: Math.random() * W,
+        y: rand(-H * 0.1, H * 0.92),
+        s: W < 560 ? rand(13, 17) : rand(16, 24),
+        vy: rand(9, 15),
+        sway: rand(14, 30),
+        sw: rand(0.35, 0.75),
+        ph: rand(0, Math.PI * 2),
+        rotPh: rand(0, Math.PI * 2),
+        rot: rand(-0.3, 0.3),
+        a: rand(0.42, 0.6)
+      };
+    }
+
+    function sizeCanvas() {
+      W = window.innerWidth;
+      H = window.innerHeight;
+      DPR = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(W * DPR);
+      canvas.height = Math.round(H * DPR);
+      canvas.style.width = W + "px";
+      canvas.style.height = H + "px";
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    }
+
+    function seedParticles() {
+      var area = W * H;
+      var nFlake = Math.max(26, Math.min(72, Math.round(area / 22000)));
+      var nSpark = W < 560 ? 4 : 7;
+      var nGift = W < 560 ? 1 : 2;
+      var i;
+      flakes = []; sparks = []; gifts = [];
+      for (i = 0; i < nFlake; i++) flakes.push(makeFlake());
+      for (i = 0; i < nSpark; i++) sparks.push(makeSpark());
+      for (i = 0; i < nGift; i++) gifts.push(makeGift());
+    }
+
+    function drawGift(g, t) {
+      var x = g.x + Math.sin(t * g.sw + g.ph) * g.sway;
+      var rot = g.rot + Math.sin(t * g.sw * 0.6 + g.rotPh) * 0.22;
+      var s = g.s;
+      ctx.save();
+      ctx.translate(x, g.y);
+      ctx.rotate(rot);
+      ctx.globalAlpha = g.a;
+      // 선물 상자
+      ctx.fillStyle = "#DC3B4A";
+      roundRect(ctx, -s * 0.5, -s * 0.16, s, s * 0.8, s * 0.12);
+      ctx.fill();
+      // 뚜껑
+      ctx.fillStyle = "#F0525C";
+      roundRect(ctx, -s * 0.58, -s * 0.34, s * 1.16, s * 0.28, s * 0.1);
+      ctx.fill();
+      // 골드 리본
+      ctx.fillStyle = "#FBBF24";
+      ctx.fillRect(-s * 0.09, -s * 0.34, s * 0.18, s * 0.98);
+      ctx.fillRect(-s * 0.58, -s * 0.24, s * 1.16, s * 0.1);
+      // 리본 매듭
+      ctx.strokeStyle = "#FBBF24";
+      ctx.lineWidth = Math.max(1.3, s * 0.11);
+      ctx.beginPath();
+      ctx.ellipse(-s * 0.19, -s * 0.43, s * 0.18, s * 0.11, -0.5, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.ellipse(s * 0.19, -s * 0.43, s * 0.18, s * 0.11, 0.5, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function frame(now) {
+      if (!running) return;
+      if (!lastT) lastT = now;
+      var dt = Math.min(0.05, (now - lastT) / 1000);
+      lastT = now;
+      var t = now / 1000;
+      ctx.clearRect(0, 0, W, H);
+
+      var i;
+      // 눈송이 (white core + faint blue halo — 흰 배경 구간에서도 은은하게 보임)
+      for (i = 0; i < flakes.length; i++) {
+        var f = flakes[i];
+        f.y += f.vy * dt;
+        if (f.y > H + 8) { f.y = -8; f.x = Math.random() * W; }
+        var fx = f.x + Math.sin(t * f.sw + f.ph) * f.sway;
+        var twk = 0.78 + 0.22 * Math.sin(t * f.tw + f.ph);
+        var fa = f.a * twk;
+        ctx.fillStyle = "rgba(96,165,250," + (fa * 0.22).toFixed(3) + ")";
+        ctx.beginPath(); ctx.arc(fx, f.y, f.r * 2.3, 0, 6.2832); ctx.fill();
+        ctx.fillStyle = f.tint
+          ? "rgba(147,197,253," + fa.toFixed(3) + ")"
+          : "rgba(255,255,255," + fa.toFixed(3) + ")";
+        ctx.beginPath(); ctx.arc(fx, f.y, f.r, 0, 6.2832); ctx.fill();
+      }
+
+      // 골드 빛 입자(반짝임)
+      for (i = 0; i < sparks.length; i++) {
+        var sp = sparks[i];
+        sp.y += sp.vy * dt;
+        if (sp.y > H + 10) { sp.y = -10; sp.x = Math.random() * W; }
+        var sx = sp.x + Math.sin(t * sp.sw + sp.ph) * sp.sway;
+        var sa = sp.a * (0.25 + 0.75 * Math.abs(Math.sin(t * sp.tw + sp.ph)));
+        ctx.fillStyle = "rgba(251,191,36," + (sa * 0.28).toFixed(3) + ")";
+        ctx.beginPath(); ctx.arc(sx, sp.y, sp.r * 3.4, 0, 6.2832); ctx.fill();
+        ctx.fillStyle = "rgba(252,211,77," + sa.toFixed(3) + ")";
+        ctx.beginPath(); ctx.arc(sx, sp.y, sp.r, 0, 6.2832); ctx.fill();
+        ctx.strokeStyle = "rgba(252,211,77," + (sa * 0.55).toFixed(3) + ")";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(sx - sp.r * 2.6, sp.y); ctx.lineTo(sx + sp.r * 2.6, sp.y);
+        ctx.moveTo(sx, sp.y - sp.r * 2.6); ctx.lineTo(sx, sp.y + sp.r * 2.6);
+        ctx.stroke();
+      }
+
+      // 은은한 산타 선물박스 포인트
+      for (i = 0; i < gifts.length; i++) {
+        var gf = gifts[i];
+        gf.y += gf.vy * dt;
+        if (gf.y > H + gf.s * 2) { gf.y = -gf.s * 2; gf.x = Math.random() * W; }
+        drawGift(gf, t);
+      }
+
+      rafId = window.requestAnimationFrame(frame);
+    }
+
+    function start() {
+      if (running) return;
+      running = true;
+      lastT = 0;
+      rafId = window.requestAnimationFrame(frame);
+    }
+    function stop() {
+      running = false;
+      if (rafId) window.cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+
+    sizeCanvas();
+    seedParticles();
+    start();
+
+    // 모바일 주소창 변화처럼 높이만 살짝 바뀌는 리사이즈는 입자를 유지하고 크기만 맞춘다.
+    window.addEventListener("resize", function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function () {
+        var prevW = W;
+        sizeCanvas();
+        if (Math.abs(W - prevW) > 60 || !flakes.length) seedParticles();
+      }, 180);
+    }, { passive: true });
+
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) stop(); else start();
+    });
+
+    if (reduceMq && reduceMq.addEventListener) {
+      reduceMq.addEventListener("change", function () {
+        if (!reduceMq.matches) return;
+        stop();
+        if (canvas.parentNode) canvas.parentNode.removeChild(canvas);
+      });
+    }
+  })();
+
+  /* ---------- 10. ❤️ 좋아요 / 응원하기 — 하트·🎁 산타 선물박스 퐁퐁 ---------- */
+  (function initCheer() {
+    var cheerBtn = document.getElementById("cheerBtn");
+    var cheerCount = document.getElementById("cheerCount");
+    var cheerFx = document.getElementById("cheerFx");
+    if (!cheerBtn || !cheerCount || !cheerFx) return;
+
+    var CHEER_SEED = 128;                      // 기본 시드(표시용) — 클릭 누적을 더한다
+    var CHEER_KEY = "mathprojisa_cheer_clicks_v1";
+    var cheerClicks = 0;
+    try {
+      var savedClicks = parseInt(window.localStorage.getItem(CHEER_KEY), 10);
+      if (isFinite(savedClicks) && savedClicks > 0) cheerClicks = savedClicks;
+    } catch (err) { /* 저장소를 못 쓰는 환경에서도 동작 */ }
+
+    var cheerReduce = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+    var CHEER_POOL = seasonOn
+      ? [{ e: "❤️", w: 27 }, { e: "💖", w: 19 }, { e: "🎁", w: 30 }, { e: "✨", w: 13 }, { e: "🎄", w: 7 }, { e: "🎁", w: 4 }]
+      : [{ e: "❤️", w: 40 }, { e: "💖", w: 28 }, { e: "✨", w: 16 }, { e: "🎁", w: 16 }];
+
+    function renderCheer(animate) {
+      cheerCount.textContent = (CHEER_SEED + cheerClicks).toLocaleString("ko-KR");
+      if (!animate) return;
+      var box = cheerCount.parentNode;
+      box.classList.remove("is-bump");
+      void box.offsetWidth;
+      box.classList.add("is-bump");
+    }
+    renderCheer(false);
+
+    function pickEmoji() {
+      var total = 0, i;
+      for (i = 0; i < CHEER_POOL.length; i++) total += CHEER_POOL[i].w;
+      var r = Math.random() * total;
+      for (i = 0; i < CHEER_POOL.length; i++) {
+        r -= CHEER_POOL[i].w;
+        if (r <= 0) return CHEER_POOL[i].e;
+      }
+      return CHEER_POOL[0].e;
+    }
+
+    function spawnParticles(n) {
+      if (cheerReduce && cheerReduce.matches) return;
+      var fw = cheerFx.offsetWidth || cheerBtn.offsetWidth || 240;
+      var fh = cheerFx.offsetHeight || cheerBtn.offsetHeight || 56;
+      var active = cheerFx.children.length;
+      if (active > 90) {
+        var cut = active - 70;
+        for (var c = 0; c < cut; c++) {
+          if (cheerFx.firstChild) cheerFx.removeChild(cheerFx.firstChild);
+        }
+      }
+      for (var i = 0; i < n; i++) {
+        var p = document.createElement("span");
+        p.className = "cheer-p";
+        p.textContent = pickEmoji();
+        var big = Math.random() < 0.26;
+        var scale = big ? (1.25 + Math.random() * 0.4) : (0.72 + Math.random() * 0.42);
+        var ox = (0.16 + Math.random() * 0.68) * fw;
+        var oy = fh * (0.42 + Math.random() * 0.16);
+        var rise = 120 + Math.random() * 150;
+        var dx = (Math.random() - 0.5) * 170;
+        var rot = (Math.random() - 0.5) * 70;
+        var dur = 1150 + Math.random() * 650;
+        var delay = Math.round(Math.random() * 90);
+        p.style.left = ox.toFixed(1) + "px";
+        p.style.top = oy.toFixed(1) + "px";
+        p.style.setProperty("--dx", dx.toFixed(0) + "px");
+        p.style.setProperty("--rise", rise.toFixed(0) + "px");
+        p.style.setProperty("--rot", rot.toFixed(0) + "deg");
+        p.style.setProperty("--s", scale.toFixed(2));
+        p.style.setProperty("--dur", Math.round(dur) + "ms");
+        p.style.setProperty("--delay", delay + "ms");
+        p.addEventListener("animationend", function () {
+          if (this.parentNode) this.parentNode.removeChild(this);
+        });
+        cheerFx.appendChild(p);
+      }
+    }
+
+    cheerBtn.addEventListener("click", function () {
+      cheerClicks += 1;
+      try { window.localStorage.setItem(CHEER_KEY, String(cheerClicks)); } catch (err) { /* 무시 */ }
+      renderCheer(true);
+      spawnParticles(13);
+      cheerBtn.classList.remove("is-cheering");
+      void cheerBtn.offsetWidth;
+      cheerBtn.classList.add("is-cheering");
+    });
+    cheerBtn.addEventListener("animationend", function (e) {
+      if (e.animationName === "cheerBeat") cheerBtn.classList.remove("is-cheering");
+    });
+  })();
 })();
