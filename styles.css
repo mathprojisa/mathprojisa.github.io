@@ -1728,6 +1728,69 @@ a.dc-item:hover { background: rgba(255, 255, 255, .16); color: #fff; }
 .dc-item span { font-size: .66rem; font-weight: 800; letter-spacing: .07em; color: #9EC3F5; }
 .dc-item strong { font-size: .9rem; font-weight: 800; color: #fff; overflow-wrap: anywhere; }
 
+/* 지사 사무실 · 오시는 길 (압구정점 · 용산점) */
+.offices {
+  margin-top: 22px;
+  padding: 26px 28px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  box-shadow: var(--shadow-card);
+}
+.offices-head { margin-bottom: 16px; }
+.offices-head .eyebrow { margin-bottom: 6px; }
+.offices-head h3 {
+  font-size: clamp(1.16rem, 1.6vw, 1.36rem);
+  font-weight: 900;
+  letter-spacing: -.015em;
+  line-height: 1.35;
+  color: var(--navy-800);
+}
+.offices-head h3 strong { color: var(--blue-600); }
+.offices-lead { margin-top: 5px; font-size: .94rem; line-height: 1.6; color: var(--muted); }
+.office-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.office-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 20px 22px;
+  border: 1px solid #CFE0FA;
+  border-radius: 18px;
+  background: linear-gradient(180deg, var(--blue-050), #fff 85%);
+}
+.office-name { font-size: 1.04rem; font-weight: 900; line-height: 1.4; color: var(--navy-800); }
+.office-name strong { color: var(--blue-700); }
+.office-addr { font-size: .96rem; font-weight: 700; line-height: 1.55; color: var(--ink-soft); }
+.office-addr .office-detail,
+.office-addr .office-zip { font-weight: 600; color: var(--muted); }
+.office-addr .office-zip { font-size: .84rem; }
+.office-map {
+  align-self: flex-start;
+  margin-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 9px 16px;
+  border: 1px solid var(--navy-700);
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--blue-600), var(--navy-700));
+  color: #fff;
+  font-size: .92rem;
+  font-weight: 800;
+  line-height: 1.3;
+  text-decoration: none;
+  transition: background .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+.office-map:hover {
+  background: var(--blue-700);
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow: 0 14px 24px -16px rgba(15, 41, 92, .7);
+}
+
 /* 파워교육컨설팅 공식 홈페이지 링크 (컴팩트 링크 바) */
 .pec-linkbar { margin-top: 16px; display: flex; justify-content: center; }
 .pec-linkbar a {
@@ -2304,6 +2367,11 @@ html.modal-open body { overflow: hidden; }
   .director { padding: 22px 19px; }
   .director-contact { grid-template-columns: minmax(0, 1fr); }
   .pec-linkbar { margin-top: 14px; }
+  .offices { margin-top: 18px; padding: 20px 18px; border-radius: 20px; }
+  .office-list { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .office-card { padding: 18px 18px 17px; }
+  .office-map { align-self: stretch; width: 100%; }
+
   .pec-linkbar a { padding: 11px 16px; }
 
   .faq-q { padding: 15px 16px; font-size: .94rem; }
