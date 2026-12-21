@@ -466,6 +466,14 @@
           cmHideHint();
           return;
         }
+        // 🎄 연말특가 영상 영역은 영상만 다룬다 — 영상 조작 시 CM송 자동 재생을 보류한다
+        if (target.closest("#yearend")) {
+          if (target.closest(".yv-video")) {
+            cmHasAutoStarted = true;
+            cmHideHint();
+          }
+          return;
+        }
       }
       cmHasAutoStarted = true;
       cmHideHint();
@@ -486,6 +494,29 @@
     // 초기 표시 동기화
     cmSyncPlayState();
     cmSyncDuration();
+  }
+
+  /* ---------- 8-B. 🎄 연말특가 영상 ↔ CM송 오디오 상호 배타 ---------- */
+  var yvVideos = Array.prototype.slice.call(document.querySelectorAll(".yv-video"));
+  if (yvVideos.length) {
+    yvVideos.forEach(function (v) {
+      v.addEventListener("play", function () {
+        // 영상을 택한 방문자에게 CM송이 뒤늦게 덮치지 않도록 자동 재생은 더 시도하지 않는다
+        cmHasAutoStarted = true;
+        // CM송이 재생 중이면 일시정지 (한 번에 하나의 소리만)
+        if (cmAudio && !cmAudio.paused) cmAudio.pause();
+        // 다른 연말특가 영상이 재생 중이면 일시정지
+        yvVideos.forEach(function (other) {
+          if (other !== v && !other.paused) other.pause();
+        });
+      });
+    });
+    if (cmAudio) {
+      // 반대로 CM송을 재생하면 연말특가 영상은 일시정지
+      cmAudio.addEventListener("play", function () {
+        yvVideos.forEach(function (v) { if (!v.paused) v.pause(); });
+      });
+    }
   }
 
   /* ---------- 9. 🎄 연말·성탄 시즌 스킨 (12/01 ~ 12/31 KST 자동) ---------- */

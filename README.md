@@ -11,13 +11,13 @@
 
 | 파일 | 설명 |
 | --- | --- |
-| `index.html` | 메인 홈 (히어로 · CM송 플레이어 · 공신력 스트립 · 4대 핵심 학습 시스템 · 12월 LIVE 설명회 · 도입 후기 · 1:1 도입 지원 · FAQ · 연락처 CTA · 푸터 · 모바일 하단바 · PC 문자 모달) |
+| `index.html` | 메인 홈 (히어로 · CM송 플레이어 · 🎄 2026 연말특가 인스타 영상·안내 · 공신력 스트립 · 4대 핵심 학습 시스템 · 12월 LIVE 설명회 · 도입 후기 · 1:1 도입 지원 · FAQ · 연락처 CTA · 푸터 · 모바일 하단바 · PC 문자 모달) |
 | `styles.css` | 코발트/딥네이비 + 스카이 + 골드 테마, PC·모바일 반응형(320px까지) |
 | `script.js` | 헤더 스크롤/모바일 메뉴, 스크롤 리빌, 12월 설명회 일정 상태(KST), FAQ 아코디언, `sms:` 원클릭 상담 + PC 1클릭 복사 모달, CM송 플레이어(첫 터치 자동 시작·진행 바·음소거·가사 토글) |
 | `404.html` | GitHub Pages 404 페이지 (`noindex, follow`) |
 | `robots.txt` | `https://mathprojisa.github.io/sitemap.xml` 안내 |
 | `sitemap.xml` | 정식 도메인 기준 사이트맵 |
-| `assets/` | favicon.svg, icon-192/512.png, icon-512-maskable.png, apple-touch-icon.png, og-image.png (1200×630), mathpro-cm-song.mp3 (매쓰프로 브랜드 공식 CM송, 1:17) |
+| `assets/` | favicon.svg, icon-192/512.png, icon-512-maskable.png, apple-touch-icon.png, og-image.png (1200×630), mathpro-cm-song.mp3 (매쓰프로 브랜드 공식 CM송, 1:17), mathpro-yearend-gangnam.mp4 · mathpro-yearend-seobujungbu.mp4 (인스타그램 게시 연말특가 30초 CM송 영상, 1080×1200), mathpro-yearend-*-poster.jpg (영상 포스터) |
 | `_check/` | 자산 생성 스크립트(`make_assets.py`), 미리보기 빌드(`build_preview.py`), Playwright QA(`qa_playwright.py`) — 배포 대상에서 제외 |
 
 ## SEO (정식 도메인 `https://mathprojisa.github.io/` 기준)
