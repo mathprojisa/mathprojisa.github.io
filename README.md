@@ -5,6 +5,7 @@
 - **정체성**: 매쓰프로(MathPro) 강남송파지사 · 관할 강남구 · 서초구 · 송파구 · 강동구 · 파워교육컨설팅 김미경 대표
 - **관할 지역**: 강남구 · 서초구 · 송파구 · 강동구
 - **연락처**: Direct 02-883-0153 · Mobile 010-6325-2769 · Fax 0504-273-2769 · E-mail powereduc@daum.net
+- **온라인 상담 채널**: 네이버 톡톡 https://talk.naver.com/ct/w5urqp · 카카오톡 1:1 오픈채팅 https://open.kakao.com/o/sONtlq2i
 - **사무실 주소**
   - **압구정점**: 서울특별시 강남구 압구정로18길 5, 3층 (우편번호 06031) · 네이버 지도 https://map.naver.com/p/entry/place/1514293863
   - **용산점**: 서울특별시 용산구 원효로77길 10 (원효로1가 27-11, 지하1층 B01호) · 네이버 지도 https://map.naver.com/p/entry/place/1189766154
